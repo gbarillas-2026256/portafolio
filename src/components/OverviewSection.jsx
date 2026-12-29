@@ -46,11 +46,11 @@ export default function OverviewSection({
                 </div>
                 <h3 className="mt-4 font-display text-lg font-bold text-ink">{svc.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{svc.desc}</p>
-                <div className="mt-4 flex w-full items-center justify-between gap-2 pt-2">
-                  <span className="inline-block rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-accent-signal">
+                <div className="mt-4 flex w-full flex-wrap items-center justify-between gap-2 pt-2">
+                  <span className="inline-block whitespace-nowrap rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-accent-signal">
                     {svc.tag}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-accent">
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] font-semibold text-accent">
                     <span>{t.overview.exploreTab}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>

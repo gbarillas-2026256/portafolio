@@ -668,7 +668,7 @@ export const PORTFOLIO_DATA = {
       featuredEyebrow: '// DESTACADOS',
       featuredTitle: 'Acceso directo a proyectos clave',
       viewAll: 'Ver los 5 proyectos',
-      exploreTab: 'Ir a esta pestaña',
+      exploreTab: 'Explorar',
       serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
     themes: {
@@ -697,8 +697,8 @@ export const PORTFOLIO_DATA = {
       { value: '217', label: 'Tests (83+73 JUnit · 61 pytest)' },
     ],
     services: {
-      eyebrow: '// CAPACIDADES',
-      title: 'Tres frentes que ya resuelvo con evidencia',
+      eyebrow: '// ESPECIALIDADES',
+      title: 'Las 3 áreas que mejor domino',
       items: [
         {
           title: 'Backend & Desktop Java',
@@ -708,7 +708,7 @@ export const PORTFOLIO_DATA = {
         {
           title: 'Web Moderna & Edge Cloud',
           desc: 'Sitios estáticos y SPAs bilingües desplegados en Cloudflare Pages/Workers + D1, APIs FastAPI con JWT y Supabase (PostgreSQL, RLS y Storage).',
-          tag: 'Solenne.gt · Galería Chaos · CV',
+          tag: 'Solenne · Chaos · CV',
         },
         {
           title: 'Soporte TI & Hardware',
@@ -823,7 +823,7 @@ export const PORTFOLIO_DATA = {
       featuredEyebrow: '// FEATURED',
       featuredTitle: 'Quick access to flagship work',
       viewAll: 'View all 5 projects',
-      exploreTab: 'Open section',
+      exploreTab: 'Explore',
       serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
     themes: {
@@ -852,8 +852,8 @@ export const PORTFOLIO_DATA = {
       { value: '217', label: 'Tests (83+73 JUnit · 61 pytest)' },
     ],
     services: {
-      eyebrow: '// CAPABILITIES',
-      title: 'Three areas backed by real evidence',
+      eyebrow: '// CORE STRENGTHS',
+      title: 'The 3 areas I do best',
       items: [
         {
           title: 'Java Backend & Desktop',
@@ -863,7 +863,7 @@ export const PORTFOLIO_DATA = {
         {
           title: 'Modern Web & Edge Cloud',
           desc: 'Static storefronts and bilingual SPAs deployed on Cloudflare Pages/Workers + D1, FastAPI JWT backends, and Supabase (PostgreSQL, RLS, Storage).',
-          tag: 'Solenne.gt · Galería Chaos · CV',
+          tag: 'Solenne · Chaos · CV',
         },
         {
           title: 'IT Support & Hardware',
