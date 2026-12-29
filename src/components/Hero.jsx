@@ -15,7 +15,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { CONTACT } from '../data/portfolioData';
 
-export default function Hero({ onOpenPhoto, onCopyEmail }) {
+export default function Hero({ onOpenPhoto, onCopyEmail, onNavigateTab }) {
   const { lang, theme, t } = useApp();
   const [emailOpen, setEmailOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -102,14 +102,15 @@ export default function Hero({ onOpenPhoto, onCopyEmail }) {
 
             {/* CTAs principales */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#proyectos"
+              <button
+                type="button"
+                onClick={() => onNavigateTab('proyectos')}
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold shadow-glow transition-transform hover:-translate-y-0.5"
                 style={{ color: 'var(--badge-fg)' }}
               >
                 <span>{t.hero.ctaProjects}</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </button>
 
               <a
                 href={CONTACT.cvLive}

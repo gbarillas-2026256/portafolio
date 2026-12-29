@@ -652,12 +652,24 @@ export const PORTFOLIO_DATA = {
   es: {
     metaTitle: 'Gustavo Barillas — Portafolio | Software, Web Full-Stack & Soporte TI',
     nav: {
+      home: 'Inicio',
       projects: 'Proyectos',
       experience: 'Recorrido',
       stack: 'Stack',
       certs: 'Certificaciones',
       contact: 'Contacto',
       cvBtn: 'CV Web',
+      tablistAria: 'Secciones del portafolio',
+    },
+    transition: {
+      status: '// PORTAL CHAOS × MILENIO',
+    },
+    overview: {
+      featuredEyebrow: '// DESTACADOS',
+      featuredTitle: 'Acceso directo a proyectos clave',
+      viewAll: 'Ver los 5 proyectos',
+      exploreTab: 'Ir a esta pestaña',
+      serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
     themes: {
       label: 'Estilo visual',
@@ -774,7 +786,7 @@ export const PORTFOLIO_DATA = {
       copied: 'Correo copiado al portapapeles',
       mailtoBtn: 'App de correo',
       cvBtn: 'Abrir CV Interactivo',
-      footerNote: 'Construido con React 18, Vite 6 y Tailwind CSS 3 · Temas Híbrido / Pro / NERV · ES / EN.',
+      footerNote: 'Construido con React 18, Vite 6 y Tailwind CSS 3 · Navegación por pestañas · Temas Híbrido / Pro / NERV · ES / EN.',
     },
     drago: {
       badge: 'Drago · Pyrus',
@@ -784,22 +796,35 @@ export const PORTFOLIO_DATA = {
       speech: '¡Hola! ¿A qué sección del portafolio de Gustavo quieres saltar?',
       actions: {
         projects: 'Ver proyectos (5)',
+        certs: 'Ver certificaciones (12)',
         theme: 'Probar modo NERV',
         themeAlt: 'Volver a modo Híbrido',
         cv: 'Abrir CV Web',
-        contact: 'Contactar por WhatsApp',
+        contact: 'Ir a Contacto',
       },
     },
   },
   en: {
     metaTitle: 'Gustavo Barillas — Portfolio | Software, Full-Stack Web & IT Support',
     nav: {
+      home: 'Home',
       projects: 'Projects',
       experience: 'Timeline',
       stack: 'Stack',
       certs: 'Certifications',
       contact: 'Contact',
       cvBtn: 'Web CV',
+      tablistAria: 'Portfolio sections',
+    },
+    transition: {
+      status: '// CHAOS × MILLENNIUM PORTAL',
+    },
+    overview: {
+      featuredEyebrow: '// FEATURED',
+      featuredTitle: 'Quick access to flagship work',
+      viewAll: 'View all 5 projects',
+      exploreTab: 'Open section',
+      serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
     themes: {
       label: 'Visual theme',
@@ -916,7 +941,7 @@ export const PORTFOLIO_DATA = {
       copied: 'Email copied to clipboard',
       mailtoBtn: 'Mail app',
       cvBtn: 'Open Web Resume',
-      footerNote: 'Built with React 18, Vite 6, and Tailwind CSS 3 · Hybrid / Pro / NERV themes · ES / EN.',
+      footerNote: 'Built with React 18, Vite 6, and Tailwind CSS 3 · Tabbed navigation · Hybrid / Pro / NERV themes · ES / EN.',
     },
     drago: {
       badge: 'Drago · Pyrus',
@@ -926,10 +951,11 @@ export const PORTFOLIO_DATA = {
       speech: 'Hey! Where in Gustavo’s portfolio would you like to jump?',
       actions: {
         projects: 'View projects (5)',
+        certs: 'View certifications (12)',
         theme: 'Try NERV mode',
         themeAlt: 'Back to Hybrid mode',
         cv: 'Open Web Resume',
-        contact: 'Chat on WhatsApp',
+        contact: 'Go to Contact',
       },
     },
   },

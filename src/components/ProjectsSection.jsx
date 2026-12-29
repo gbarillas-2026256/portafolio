@@ -17,15 +17,20 @@ export default function ProjectsSection({ onSelectProject }) {
   ];
 
   return (
-    <section id="proyectos" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 lg:px-8">
+    <section
+      id="panel-proyectos"
+      role="tabpanel"
+      aria-labelledby="tab-proyectos"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
+    >
       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             {t.projects.eyebrow}
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
             {t.projects.title}
-          </h2>
+          </h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-2 sm:text-base">
             {t.projects.subtitle}
           </p>

@@ -4,6 +4,8 @@ Portafolio web interactivo y bilingüe (**ES / EN**) construido con **React 18 +
 
 ## Qué incluye
 
+- **Arquitectura por pestañas (6 vistas dedicadas):** `Inicio`, `Proyectos`, `Recorrido`, `Stack`, `Certificaciones` y `Contacto`, con URL sincronizada (`?tab=...`), soporte Atrás/Adelante del navegador y navegación accesible con teclado (`ArrowLeft`, `ArrowRight`, `Home`, `End`).
+- **Transición Canvas 2D (`MillenniumChaosTransition`):** fusión del portal con puertas dobles y anillos discontinuos de *Galería Chaos* con geometría dorada original (pirámide invertida, emblema ocular luminoso y aro de glifos) inspirada en los *Artículos del Milenio*, adaptable a los 3 temas y optimizada en móvil y `prefers-reduced-motion`.
 - **5 casos de estudio con capturas reales y carrusel modal:**
   1. **Inventario RRHH — Congreso de la República (300 h):** Java 21, JavaFX 21, MySQL 8.4 LTS, HikariCP, BCrypt, TLS `VERIFY_CA`, Apache POI, WiX MSI (`83` pruebas unitarias + `3` de integración). Edición pública sanitizada.
   2. **Solenne.gt (Cliente real · En línea):** HTML/CSS/JS, Vite 8, Cloudflare Pages / Worker + D1, Supabase Auth/PostgreSQL/RLS/Storage, OTP SMTP, mascota animada Lumi.

@@ -22,15 +22,20 @@ export default function CertificationsSection() {
       : CERTIFICATIONS.filter((c) => c.tags.includes(filter));
 
   return (
-    <section id="certificaciones" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 lg:px-8">
+    <section
+      id="panel-certificaciones"
+      role="tabpanel"
+      aria-labelledby="tab-certificaciones"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
+    >
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             {t.certs.eyebrow}
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
             {t.certs.title}
-          </h2>
+          </h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-2 sm:text-base">
             {t.certs.subtitle}
           </p>

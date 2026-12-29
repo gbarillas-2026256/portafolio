@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { ExternalLink, MessageCircle, Sparkles, X } from 'lucide-react';
+import { Award, ExternalLink, MessageCircle, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CONTACT } from '../data/portfolioData';
 
-export default function DragoAssistant() {
+export default function DragoAssistant({ onNavigateTab }) {
   const { lang, theme, setTheme, t } = useApp();
   const [open, setOpen] = useState(false);
 
   const handleToggleTheme = () => {
     setTheme(theme === 'nerv' ? 'hybrid' : 'nerv');
     setOpen(false);
+  };
+
+  const handleJump = (tabId) => {
+    setOpen(false);
+    onNavigateTab(tabId);
   };
 
   return (
@@ -34,13 +39,21 @@ export default function DragoAssistant() {
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ink-2">{t.drago.speech}</p>
           <div className="mt-3 flex flex-col gap-1.5">
-            <a
-              href="#proyectos"
-              onClick={() => setOpen(false)}
-              className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink hover:border-line-strong"
+            <button
+              type="button"
+              onClick={() => handleJump('proyectos')}
+              className="w-full rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-left text-xs font-medium text-ink hover:border-line-strong"
             >
               {t.drago.actions.projects}
-            </a>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleJump('certificaciones')}
+              className="flex w-full items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-left text-xs font-medium text-ink hover:border-line-strong"
+            >
+              <Award className="h-3.5 w-3.5 text-accent-signal" aria-hidden="true" />
+              <span>{t.drago.actions.certs}</span>
+            </button>
             <button
               type="button"
               onClick={handleToggleTheme}
@@ -58,16 +71,15 @@ export default function DragoAssistant() {
               <span>{t.drago.actions.cv}</span>
               <ExternalLink className="h-3 w-3 text-muted" aria-hidden="true" />
             </a>
-            <a
-              href={CONTACT.whatsappUrl[lang]}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => handleJump('contacto')}
               className="flex items-center justify-between rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold"
               style={{ color: 'var(--badge-fg)' }}
             >
               <span>{t.drago.actions.contact}</span>
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
       )}

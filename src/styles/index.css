@@ -23,6 +23,7 @@ html[data-theme='hybrid'] {
   --accent: #e11d48;
   --accent-secondary: #ff6a13;
   --accent-signal: #38bdf8;
+  --millennium-gold: #d4af37;
   --status-ok: #22c55e;
   --nav-bg: rgba(11, 17, 32, 0.86);
   --grid-line: rgba(148, 163, 184, 0.055);
@@ -49,6 +50,7 @@ html[data-theme='pro'] {
   --accent: #be123c;
   --accent-secondary: #1d4ed8;
   --accent-signal: #0369a1;
+  --millennium-gold: #b88c1e;
   --status-ok: #15803d;
   --nav-bg: rgba(248, 250, 252, 0.9);
   --grid-line: rgba(15, 23, 42, 0.045);
@@ -74,6 +76,7 @@ html[data-theme='nerv'] {
   --accent: #ff6a13;
   --accent-secondary: #39ff6a;
   --accent-signal: #e11d48;
+  --millennium-gold: #e5b83c;
   --status-ok: #39ff6a;
   --nav-bg: rgba(6, 7, 9, 0.9);
   --grid-line: rgba(255, 106, 19, 0.065);
@@ -240,6 +243,28 @@ html[data-theme='pro'] .hud-frame::after {
 
 .drago-pop {
   animation: dragoPop 0.32s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+/* Entrada suave de cada pestaña tras abrirse el iris del portal */
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Indicador dorado sutil en pestaña activa */
+.tab-active-ring {
+  border-color: var(--millennium-gold);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--millennium-gold) 30%, transparent);
 }
 
 /* Botón sutil que adopta contraste correcto al hacer hover en los 3 temas */

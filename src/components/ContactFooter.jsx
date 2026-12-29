@@ -6,16 +6,21 @@ export default function ContactFooter({ onCopyEmail }) {
   const { lang, theme, t } = useApp();
 
   return (
-    <footer id="contacto" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+    <section
+      id="panel-contacto"
+      role="tabpanel"
+      aria-labelledby="tab-contacto"
+      className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+    >
       <div className="hud-frame overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-panel">
         <div className="hazard-strip" aria-hidden="true" />
-        <div className="p-7 text-center sm:p-10">
+        <div className="p-7 text-center sm:p-12">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
             {t.contact.eyebrow}
           </p>
-          <h2 className="mx-auto mt-2 max-w-2xl font-display text-2xl font-bold text-ink sm:text-4xl">
+          <h1 className="mx-auto mt-2 max-w-2xl font-display text-2xl font-bold text-ink sm:text-4xl">
             {t.contact.title}
-          </h2>
+          </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-ink-2 sm:text-base">
             {t.contact.subtitle}
           </p>
@@ -98,8 +103,8 @@ export default function ContactFooter({ onCopyEmail }) {
       </div>
 
       <p className="mt-6 text-center font-mono text-[11px] text-muted">
-        © 2026 Gustavo Barillas · Mixco, Guatemala · {t.contact.footerNote}
+        {CONTACT.email} · {CONTACT.whatsappDisplay} · Mixco, Guatemala
       </p>
-    </footer>
+    </section>
   );
 }
