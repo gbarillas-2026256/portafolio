@@ -50,6 +50,17 @@ export default function Hero({ onOpenPhoto, onCopyEmail, onNavigateTab }) {
   return (
     <section id="inicio" className="relative mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:px-8">
       <div className="hud-frame relative overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
+        {/* Banner NERV a ancho completo (1100×260 nativo) para lectura nítida */}
+        {theme === 'nerv' && (
+          <div className="relative z-10 w-full border-b border-accent/45 bg-black">
+            <img
+              src="./images/brand/nerv-header.gif"
+              alt="NERV // Pilot Dossier — Gustavo Barillas"
+              className="block h-auto w-full object-cover"
+            />
+          </div>
+        )}
+
         {/* Fondo arquitectónico sutil de Fundación Kinal */}
         <div
           className="kinal-hero-backdrop pointer-events-none absolute inset-0"
@@ -236,12 +247,12 @@ export default function Hero({ onOpenPhoto, onCopyEmail, onNavigateTab }) {
             </button>
 
             {theme === 'nerv' && (
-              <div className="mt-3 w-full overflow-hidden rounded-lg border border-accent/40">
-                <img
-                  src="./images/brand/nerv-header.gif"
-                  alt="NERV Pilot Dossier Banner"
-                  className="h-auto w-full object-cover"
-                />
+              <div className="mt-3 flex w-52 items-center justify-between rounded-lg border border-accent/50 bg-black/80 px-3 py-2 font-mono text-[11px] sm:w-60 lg:w-full">
+                <span className="text-accent">ID // 2026256</span>
+                <span className="inline-flex items-center gap-1.5 text-ok">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
+                  SYNC 98.4%
+                </span>
               </div>
             )}
           </div>
