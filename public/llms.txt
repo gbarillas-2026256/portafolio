@@ -3,7 +3,7 @@
 > Desarrollador de Software Junior (Java 21, MySQL 8.4, Web Full-Stack) y Técnico de Soporte TI (PC, impresoras y redes). Estudiante de Perito en Informática en Fundación Kinal, Mixco, Guatemala.
 
 ## Enlaces principales
-- CV Web Interactivo (ES/EN): https://cv.efrainbarillas19.workers.dev/
+- CV Web Interactivo (ES/EN): https://cv-gustavo-barillas.pages.dev/
 - GitHub: https://github.com/gbarillas-2026256
 - LinkedIn: https://www.linkedin.com/in/gustavo-barillas-dev
 - Correo: efrainbarillas19@gmail.com
@@ -14,7 +14,7 @@
 - Solenne.gt (Cliente real, en desarrollo): HTML/CSS/JS, Vite 8, Cloudflare Pages/Worker + D1, Supabase Auth/PostgreSQL/RLS/Storage, OTP SMTP, mascota animada Lumi. Demo en vivo: https://solenne-jewery-gt.pages.dev/
 - Galería Chaos (En desarrollo): React 18, Vite 6, Tailwind CSS 3, React Router 7, Python FastAPI, SQLAlchemy, Alembic, JWT, Supabase PostgreSQL/Storage, Render Free, Cloudflare Workers. 61 pruebas pytest. Demo en vivo: https://galeria-virtual-gb206256.efrainbarillas19.workers.dev/galeria | Repo: https://github.com/gbarillas-2026256/Galeria-virtual-gb206256
 - Cine Kinal: Java 21, JavaFX 21, MySQL 8.0/8.4, JDBC, ZXing QR, JUnit 5, Mockito. 17 pantallas / 21 controladores FXML, 12 tablas, 31 SPs, 73 pruebas unitarias. Repo: https://github.com/gbarillas-2026256/Aplicacion-Cine-Kinal-GusBari2026256
-- CV Web Interactivo: HTML5, CSS3, JavaScript, 8 PDFs ATS independientes, 12 certificaciones. Demo: https://cv.efrainbarillas19.workers.dev/ | Repo: https://github.com/gbarillas-2026256/cv
+- CV Web Interactivo: HTML5, CSS3, JavaScript, 8 PDFs ATS independientes, 12 certificaciones. Demo: https://cv-gustavo-barillas.pages.dev/ | Repo: https://github.com/gbarillas-2026256/cv
 
 ## Credenciales y nivel real
 - 12 certificaciones documentadas (2022–2026), incluyendo Taller de RAG y Fundamentos de AWS (Commit Academy, con examen).

@@ -37,7 +37,7 @@ export const CONTACT = {
   ),
   github: 'https://github.com/gbarillas-2026256',
   linkedin: 'https://www.linkedin.com/in/gustavo-barillas-dev',
-  cvLive: 'https://cv.efrainbarillas19.workers.dev/',
+  cvLive: 'https://cv-gustavo-barillas.pages.dev/',
   cvPdf: {
     es: './pdf/Gustavo-Barillas-CV-Principal-ES.pdf',
     en: './pdf/Gustavo-Barillas-Resume-General-EN.pdf',
@@ -333,7 +333,7 @@ export const PROJECTS = [
       { src: './images/brand/fondo-kinal.jpg', caption: { es: 'Fondo arquitectónico de Fundación Kinal integrado en el CV', en: 'Fundación Kinal architectural backdrop featured in the CV' } },
     ],
     repoUrl: 'https://github.com/gbarillas-2026256/cv',
-    liveUrl: 'https://cv.efrainbarillas19.workers.dev/',
+    liveUrl: 'https://cv-gustavo-barillas.pages.dev/',
     note: null,
   },
 ];
