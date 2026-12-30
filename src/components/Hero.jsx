@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CONTACT } from '../data/portfolioData';
+import MotionImage from './MotionImage';
 
 export default function Hero({ onOpenPhoto, onCopyEmail, onNavigateTab }) {
   const { lang, theme, t } = useApp();
@@ -53,8 +54,8 @@ export default function Hero({ onOpenPhoto, onCopyEmail, onNavigateTab }) {
         {/* Banner NERV a ancho completo (1100×260 nativo) para lectura nítida */}
         {theme === 'nerv' && (
           <div className="relative z-10 w-full border-b border-accent/45 bg-black">
-            <img
-              src="./images/brand/nerv-header.gif"
+            <MotionImage
+              name="nerv-header"
               alt="NERV // Pilot Dossier — Gustavo Barillas"
               className="block h-auto w-full object-cover"
             />

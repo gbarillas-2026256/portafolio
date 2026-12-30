@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Award, ExternalLink, FileText } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CERTIFICATIONS } from '../data/portfolioData';
+import FilterGroup from './FilterGroup';
 
 export default function CertificationsSection() {
   const { lang, t } = useApp();
@@ -34,7 +35,7 @@ export default function CertificationsSection() {
             {t.certs.eyebrow}
           </p>
           <h1 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
-            {t.certs.title}
+            {CERTIFICATIONS.length} {t.certs.title}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-2 sm:text-base">
             {t.certs.subtitle}
@@ -43,26 +44,16 @@ export default function CertificationsSection() {
       </div>
 
       {/* Filtros */}
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={t.certs.title}>
-        {filterKeys.map((fk) => {
-          const active = filter === fk.id;
-          return (
-            <button
-              key={fk.id}
-              type="button"
-              onClick={() => setFilter(fk.id)}
-              aria-pressed={active}
-              className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all ${
-                active
-                  ? 'border-accent bg-accent shadow-glow'
-                  : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink'
-              }`}
-              style={active ? { color: 'var(--badge-fg)' } : undefined}
-            >
-              {fk.label}
-            </button>
-          );
-        })}
+      <div className="mt-6">
+        <FilterGroup
+          label={t.certs.title}
+          items={filterKeys.map((item) => ({
+            ...item,
+            count: item.id === 'all' ? CERTIFICATIONS.length : CERTIFICATIONS.filter((cert) => cert.tags.includes(item.id)).length,
+          }))}
+          value={filter}
+          onChange={setFilter}
+        />
       </div>
 
       {/* Grid de diplomas */}

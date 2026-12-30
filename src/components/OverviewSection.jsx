@@ -2,6 +2,7 @@ import { ArrowUpRight, Globe, Server, Wrench } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PROJECTS } from '../data/portfolioData';
 import Hero from './Hero';
+import MotionImage from './MotionImage';
 
 export default function OverviewSection({
   onOpenPhoto,
@@ -114,8 +115,8 @@ export default function OverviewSection({
 
         {theme === 'nerv' && (
           <div className="mt-8 overflow-hidden rounded-2xl border border-accent/40">
-            <img
-              src="./images/brand/magi-footer.gif"
+            <MotionImage
+              name="magi-footer"
               alt="MAGI System Decision Matrix"
               className="h-auto w-full object-cover"
             />

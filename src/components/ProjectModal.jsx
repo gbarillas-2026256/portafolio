@@ -9,6 +9,9 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useDialogFocus } from '../hooks/useDialogFocus';
+import ProjectMetrics from './ProjectMetrics';
+import TechTags from './TechTags';
 
 export default function ProjectModal({ project, onClose }) {
   const { lang, t } = useApp();
@@ -18,27 +21,16 @@ export default function ProjectModal({ project, onClose }) {
     setImgIdx(0);
   }, [project?.id]);
 
-  useEffect(() => {
-    if (!project) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (project.images.length > 1) {
-        if (e.key === 'ArrowRight') {
-          setImgIdx((i) => (i + 1) % project.images.length);
-        } else if (e.key === 'ArrowLeft') {
-          setImgIdx((i) => (i - 1 + project.images.length) % project.images.length);
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [project, onClose]);
+  const dialogRef = useDialogFocus(Boolean(project), onClose, (event) => {
+    if (!project || project.images.length < 2) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setImgIdx((i) => (i + 1) % project.images.length);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setImgIdx((i) => (i - 1 + project.images.length) % project.images.length);
+    }
+  });
 
   if (!project) return null;
 
@@ -46,6 +38,8 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -74,6 +68,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
           <button
             type="button"
+            data-dialog-initial
             onClick={onClose}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
             aria-label={t.projects.modal.close}
@@ -139,14 +134,7 @@ export default function ProjectModal({ project, onClose }) {
         {/* Contenido técnico */}
         <div className="space-y-6 p-5 sm:p-7">
           {/* Métricas */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {project.metrics.map((m) => (
-              <div key={m.label.es} className="rounded-xl border border-line bg-surface-2 px-4 py-3 text-center">
-                <div className="font-display text-xl font-bold text-accent">{m.value}</div>
-                <div className="mt-0.5 font-mono text-[11px] text-ink-2">{m.label[lang]}</div>
-              </div>
-            ))}
-          </div>
+          <ProjectMetrics metrics={project.metrics} lang={lang} />
 
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-xl border border-line bg-surface-2 p-4">
@@ -177,16 +165,7 @@ export default function ProjectModal({ project, onClose }) {
             </ul>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-ink"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <TechTags items={project.stack} />
 
           {project.note && (
             <p className="rounded-lg border border-line bg-surface-2 px-3.5 py-2.5 font-mono text-xs text-muted">

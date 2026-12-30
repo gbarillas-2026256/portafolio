@@ -4,23 +4,37 @@
  * están verificados contra los repositorios locales y los diplomas PDF reales.
  */
 
+const email = 'efrainbarillas19@gmail.com';
+const whatsappNumber = '50254503290';
+const contactMessages = {
+  es: {
+    subject: 'Contacto desde tu Portafolio — Gustavo Barillas',
+    body: 'Hola Gustavo,\n\nVi tu portafolio y me interesa conversar contigo sobre una oportunidad.\n\nSaludos,',
+    whatsapp: '¡Hola Gustavo! Vi tu portafolio y me interesa conversar contigo sobre una oportunidad.',
+  },
+  en: {
+    subject: 'Inquiry from your Portfolio — Gustavo Barillas',
+    body: 'Hi Gustavo,\n\nI saw your portfolio and would like to talk with you about an opportunity.\n\nBest regards,',
+    whatsapp: 'Hi Gustavo! I saw your portfolio and would like to talk with you about an opportunity.',
+  },
+};
+const localizedLinks = (makeLink) => Object.fromEntries(
+  Object.entries(contactMessages).map(([lang, message]) => [lang, makeLink(message)])
+);
+
 export const CONTACT = {
   fullName: 'Gustavo Efrain Barillas Porras',
   shortName: 'Gustavo Barillas',
-  email: 'efrainbarillas19@gmail.com',
-  whatsappDisplay: '+502 5450-3290',
-  whatsappUrl: {
-    es: 'https://wa.me/50254503290?text=%C2%A1Hola%20Gustavo!%20Vi%20tu%20portafolio%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.',
-    en: 'https://wa.me/50254503290?text=Hi%20Gustavo!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.',
-  },
-  gmailUrl: {
-    es: 'https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Contacto%20desde%20tu%20Portafolio%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20portafolio%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C',
-    en: 'https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Inquiry%20from%20your%20Portfolio%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C',
-  },
-  mailtoUrl: {
-    es: 'mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20Portafolio%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20portafolio%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C',
-    en: 'mailto:efrainbarillas19@gmail.com?subject=Inquiry%20from%20your%20Portfolio%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C',
-  },
+  email,
+  whatsappDisplay: '+' + whatsappNumber.slice(0, 3) + ' ' + whatsappNumber.slice(3, 7) + '-' + whatsappNumber.slice(7),
+  whatsappUrl: localizedLinks(({ whatsapp }) => 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(whatsapp)),
+  gmailUrl: localizedLinks(({ subject, body }) => {
+    const params = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject, body });
+    return 'https://mail.google.com/mail/?' + params.toString();
+  }),
+  mailtoUrl: localizedLinks(({ subject, body }) =>
+    'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+  ),
   github: 'https://github.com/gbarillas-2026256',
   linkedin: 'https://www.linkedin.com/in/gustavo-barillas-dev',
   cvLive: 'https://cv.efrainbarillas19.workers.dev/',
@@ -40,9 +54,6 @@ export const PROJECTS = [
     category: 'desktop',
     status: { es: 'Edición pública sanitizada', en: 'Sanitized public edition' },
     period: { es: 'Oct – Dic 2026', en: 'Oct – Dec 2026' },
-    logo: './images/brand/logo-inventario-rrhh.webp',
-    logoWide: true,
-    accent: '#E11D48',
     title: {
       es: 'Inventario RRHH — Congreso de la República',
       en: 'HR Inventory — Congress of Guatemala',
@@ -105,9 +116,6 @@ export const PROJECTS = [
     category: 'web',
     status: { es: 'Cliente real · En línea', en: 'Client project · Live' },
     period: { es: 'Dic 2026', en: 'Dec 2026' },
-    logo: './images/projects/solenne/logo-light.webp',
-    logoWide: true,
-    accent: '#D4C594',
     title: {
       es: 'Solenne.gt — Joyería & Tienda Editorial',
       en: 'Solenne.gt — Editorial Jewelry Storefront',
@@ -167,9 +175,6 @@ export const PROJECTS = [
     category: 'web',
     status: { es: 'En desarrollo · En línea', en: 'In progress · Live' },
     period: { es: 'Dic 2026', en: 'Dec 2026' },
-    logo: './images/projects/chaos/chaos-banner.png',
-    logoWide: true,
-    accent: '#FF6A13',
     title: {
       es: 'Galería Chaos — Arte Virtual Geek & Otaku',
       en: 'Galería Chaos — Geek & Otaku Virtual Gallery',
@@ -227,9 +232,6 @@ export const PROJECTS = [
     category: 'desktop',
     status: { es: 'Proyecto bimestral · Completo', en: 'Academic capstone · Complete' },
     period: { es: '2026 · v1.1.3', en: '2026 · v1.1.3' },
-    logo: './images/brand/logo-cine-kinal.webp',
-    logoWide: false,
-    accent: '#F49900',
     title: {
       es: 'Cine Kinal — Sistema de Administración Cinematográfica',
       en: 'Cine Kinal — Cinema Management System',
@@ -288,9 +290,6 @@ export const PROJECTS = [
     category: 'web',
     status: { es: 'En producción · ATS + Web', en: 'Live · ATS + Web' },
     period: { es: 'Dic 2026', en: 'Dec 2026' },
-    logo: './images/brand/perfil-gustavo.jpg',
-    logoWide: false,
-    accent: '#38BDF8',
     title: {
       es: 'CV Web Interactivo — Arquitectura Dual ES/EN',
       en: 'Interactive Web Resume — Dual ES/EN Architecture',
@@ -667,7 +666,7 @@ export const PORTFOLIO_DATA = {
     overview: {
       featuredEyebrow: '// DESTACADOS',
       featuredTitle: 'Acceso directo a proyectos clave',
-      viewAll: 'Ver los 5 proyectos',
+      viewAll: 'Ver todos los proyectos',
       exploreTab: 'Explorar',
       serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
@@ -721,7 +720,7 @@ export const PORTFOLIO_DATA = {
       eyebrow: '// CASOS DE ESTUDIO',
       title: 'Proyectos construidos y verificables',
       subtitle: 'Cada tarjeta combina capturas reales, arquitectura, seguridad y estado honesto del proyecto.',
-      filters: { all: 'Todos (5)', desktop: 'Desktop & SQL (2)', web: 'Web & API (3)' },
+      filters: { all: 'Todos', desktop: 'Desktop & SQL', web: 'Web & API' },
       openCase: 'Ver caso de estudio',
       live: 'Sitio en vivo',
       code: 'GitHub',
@@ -749,15 +748,15 @@ export const PORTFOLIO_DATA = {
     },
     certs: {
       eyebrow: '// CREDENCIALES · 2022–2026',
-      title: '12 Certificaciones y Formación por Escuela',
+      title: 'Certificaciones y Formación por Escuela',
       subtitle: 'Todas incluyen acceso directo al diploma PDF local o validación pública. Se diferencia con honestidad entre exámenes aprobados, constancias y formación complementaria.',
       filters: {
-        all: 'Todas (12)',
-        core: 'Núcleo Técnico (6)',
-        ai: 'IA & RAG (3)',
-        cloud: 'Cloud AWS (1)',
-        dev: 'Desarrollo & Web (2)',
-        comp: 'Complementaria (6)',
+        all: 'Todas',
+        core: 'Núcleo Técnico',
+        ai: 'IA & RAG',
+        cloud: 'Cloud AWS',
+        dev: 'Desarrollo & Web',
+        comp: 'Complementaria',
       },
       viewPdf: 'Ver diploma PDF',
     },
@@ -784,6 +783,7 @@ export const PORTFOLIO_DATA = {
       gmailBtn: 'Redactar en Gmail',
       copyBtn: 'Copiar correo',
       copied: 'Correo copiado al portapapeles',
+      copyFailed: 'No se pudo copiar el correo.',
       mailtoBtn: 'App de correo',
       cvBtn: 'Abrir CV Interactivo',
       footerNote: 'Construido con React 18, Vite 6 y Tailwind CSS 3 · Navegación por pestañas · Temas Híbrido / Pro / NERV · ES / EN.',
@@ -795,8 +795,8 @@ export const PORTFOLIO_DATA = {
       closeAria: 'Cerrar asistente Drago',
       speech: '¡Hola! ¿A qué sección del portafolio de Gustavo quieres saltar?',
       actions: {
-        projects: 'Ver proyectos (5)',
-        certs: 'Ver certificaciones (12)',
+        projects: 'Ver proyectos',
+        certs: 'Ver certificaciones',
         theme: 'Probar modo NERV',
         themeAlt: 'Volver a modo Híbrido',
         cv: 'Abrir CV Web',
@@ -822,7 +822,7 @@ export const PORTFOLIO_DATA = {
     overview: {
       featuredEyebrow: '// FEATURED',
       featuredTitle: 'Quick access to flagship work',
-      viewAll: 'View all 5 projects',
+      viewAll: 'View all projects',
       exploreTab: 'Explore',
       serviceTabs: ['proyectos', 'stack', 'recorrido'],
     },
@@ -876,7 +876,7 @@ export const PORTFOLIO_DATA = {
       eyebrow: '// CASE STUDIES',
       title: 'Built & verifiable projects',
       subtitle: 'Each card pairs real captures with architecture details, security controls, and honest project status.',
-      filters: { all: 'All (5)', desktop: 'Desktop & SQL (2)', web: 'Web & API (3)' },
+      filters: { all: 'All', desktop: 'Desktop & SQL', web: 'Web & API' },
       openCase: 'View case study',
       live: 'Live site',
       code: 'GitHub',
@@ -904,15 +904,15 @@ export const PORTFOLIO_DATA = {
     },
     certs: {
       eyebrow: '// CREDENTIALS · 2022–2026',
-      title: '12 Certifications & Training by Academy',
+      title: 'Certifications & Training by Academy',
       subtitle: 'Every diploma links directly to its local PDF copy or public verification URL—transparently distinguishing passed exams from attendance records.',
       filters: {
-        all: 'All (12)',
-        core: 'Technical Core (6)',
-        ai: 'AI & RAG (3)',
-        cloud: 'AWS Cloud (1)',
-        dev: 'Dev & Web (2)',
-        comp: 'Complementary (6)',
+        all: 'All',
+        core: 'Technical Core',
+        ai: 'AI & RAG',
+        cloud: 'AWS Cloud',
+        dev: 'Dev & Web',
+        comp: 'Complementary',
       },
       viewPdf: 'View diploma PDF',
     },
@@ -939,6 +939,7 @@ export const PORTFOLIO_DATA = {
       gmailBtn: 'Compose in Gmail',
       copyBtn: 'Copy email',
       copied: 'Email copied to clipboard',
+      copyFailed: 'Could not copy the email address.',
       mailtoBtn: 'Mail app',
       cvBtn: 'Open Web Resume',
       footerNote: 'Built with React 18, Vite 6, and Tailwind CSS 3 · Tabbed navigation · Hybrid / Pro / NERV themes · ES / EN.',
@@ -950,8 +951,8 @@ export const PORTFOLIO_DATA = {
       closeAria: 'Close Drago assistant',
       speech: 'Hey! Where in Gustavo’s portfolio would you like to jump?',
       actions: {
-        projects: 'View projects (5)',
-        certs: 'View certifications (12)',
+        projects: 'View projects',
+        certs: 'View certifications',
         theme: 'Try NERV mode',
         themeAlt: 'Back to Hybrid mode',
         cv: 'Open Web Resume',

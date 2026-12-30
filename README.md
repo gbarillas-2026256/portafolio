@@ -23,6 +23,7 @@ Portafolio web interactivo y bilingüe (**ES / EN**) construido con **React 18 +
 npm install
 npm run dev      # Servidor de desarrollo
 npm run lint     # ESLint (--max-warnings 0)
+npm test         # Pruebas de integridad de datos y recursos
 npm run build    # Genera dist/ (base './', listo para GitHub Pages o Cloudflare)
 npm run preview  # Vista previa local en 127.0.0.1:4178
 ```
@@ -30,3 +31,5 @@ npm run preview  # Vista previa local en 127.0.0.1:4178
 ## Despliegue
 
 El build usa `base: './'` en `vite.config.js`, por lo que `dist/` funciona sin cambios tanto en una subruta (**GitHub Pages**) como en dominio raíz (**Cloudflare Workers / Pages**). Incluye `_headers`, `robots.txt` y `llms.txt` en `public/`.
+
+Para incluir la URL canónica, `og:url` y las imágenes de vista previa de Open Graph y Twitter, define `VITE_SITE_URL` en `.env.production` o en el entorno de compilación con la URL pública completa, incluida la subruta si existe. Todas las pestañas comparten la URL canónica raíz del portafolio. Sin la variable se omiten esas etiquetas.

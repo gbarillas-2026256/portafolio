@@ -2,19 +2,13 @@ import { useState } from 'react';
 import { ExternalLink, Menu, Palette, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CONTACT } from '../data/portfolioData';
+import { NAV_TABS } from '../data/navigation';
 
 export default function Navbar({ activeTab, onNavigateTab }) {
   const { theme, setTheme, lang, toggleLang, t } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = [
-    { id: 'inicio', label: t.nav.home },
-    { id: 'proyectos', label: t.nav.projects },
-    { id: 'recorrido', label: t.nav.experience },
-    { id: 'stack', label: t.nav.stack },
-    { id: 'certificaciones', label: t.nav.certs },
-    { id: 'contacto', label: t.nav.contact },
-  ];
+  const navItems = NAV_TABS.map(({ id, labelKey }) => ({ id, label: t.nav[labelKey] }));
 
   const themeOptions = [
     { id: 'hybrid', label: t.themes.hybrid },
@@ -34,7 +28,7 @@ export default function Navbar({ activeTab, onNavigateTab }) {
     const target = navItems[nextIdx];
     const btn = document.getElementById(`tab-${target.id}`);
     if (btn) btn.focus();
-    onNavigateTab(target.id);
+    onNavigateTab(target.id, { focus: 'tab' });
   };
 
   return (
@@ -86,7 +80,7 @@ export default function Navbar({ activeTab, onNavigateTab }) {
                 aria-selected={active}
                 aria-controls={`panel-${item.id}`}
                 tabIndex={active ? 0 : -1}
-                onClick={() => onNavigateTab(item.id)}
+                onClick={() => onNavigateTab(item.id, { focus: 'tab' })}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`relative rounded-lg border px-3 py-1.5 text-xs font-semibold tracking-wide transition-all ${
                   active

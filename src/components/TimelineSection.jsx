@@ -1,6 +1,6 @@
 import { ArrowUpRight, Briefcase, GraduationCap } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { TIMELINE } from '../data/portfolioData';
+import { CERTIFICATIONS, TIMELINE } from '../data/portfolioData';
 
 export default function TimelineSection({ onNavigateTab }) {
   const { lang, t } = useApp();
@@ -29,7 +29,7 @@ export default function TimelineSection({ onNavigateTab }) {
           onClick={() => onNavigateTab('certificaciones')}
           className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 py-2 font-mono text-xs font-semibold text-ink hover:bg-surface-2"
         >
-          <span>{t.nav.certs} (12)</span>
+          <span>{t.nav.certs} ({CERTIFICATIONS.length})</span>
           <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
         </button>
       </div>

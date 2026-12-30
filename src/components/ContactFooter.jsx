@@ -1,6 +1,7 @@
 import { Copy, ExternalLink, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CONTACT } from '../data/portfolioData';
+import MotionImage from './MotionImage';
 
 export default function ContactFooter({ onCopyEmail }) {
   const { lang, theme, t } = useApp();
@@ -93,8 +94,8 @@ export default function ContactFooter({ onCopyEmail }) {
 
         {theme === 'nerv' && (
           <div className="border-t border-accent/35">
-            <img
-              src="./images/brand/magi-footer.gif"
+            <MotionImage
+              name="magi-footer"
               alt="MAGI System Decision Matrix"
               className="h-auto w-full object-cover"
             />

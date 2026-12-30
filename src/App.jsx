@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApp } from './context/AppContext';
 import { CONTACT } from './data/portfolioData';
+import { NAV_TABS, VALID_TABS } from './data/navigation';
 import Navbar from './components/Navbar';
 import OverviewSection from './components/OverviewSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -12,8 +13,6 @@ import ProjectModal from './components/ProjectModal';
 import PhotoModal from './components/PhotoModal';
 import DragoAssistant from './components/DragoAssistant';
 import MillenniumChaosTransition from './components/MillenniumChaosTransition';
-
-const VALID_TABS = ['inicio', 'proyectos', 'recorrido', 'stack', 'certificaciones', 'contacto'];
 
 function readTabFromUrl() {
   try {
@@ -29,22 +28,7 @@ function readTabFromUrl() {
 }
 
 function getTabLabel(tabId, nav) {
-  switch (tabId) {
-    case 'inicio':
-      return nav.home;
-    case 'proyectos':
-      return nav.projects;
-    case 'recorrido':
-      return nav.experience;
-    case 'stack':
-      return nav.stack;
-    case 'certificaciones':
-      return nav.certs;
-    case 'contacto':
-      return nav.contact;
-    default:
-      return nav.home;
-  }
+  return nav[NAV_TABS.find((tab) => tab.id === tabId)?.labelKey] || nav.home;
 }
 
 export default function App() {
@@ -55,6 +39,19 @@ export default function App() {
   const [toast, setToast] = useState('');
   const transitionRef = useRef(null);
   const mainRef = useRef(null);
+  const pendingTabRef = useRef(null);
+  const navigationEffectRef = useRef(null);
+  const toastTimerRef = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
+
+  useEffect(() => {
+    const focus = navigationEffectRef.current;
+    if (!focus) return;
+    navigationEffectRef.current = null;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (focus === 'main') mainRef.current?.focus({ preventScroll: true });
+  }, [activeTab]);
 
   const syncUrlTab = useCallback((nextTab) => {
     try {
@@ -69,24 +66,36 @@ export default function App() {
 
   // Soporta botones Atrás / Adelante del navegador entre pestañas
   useEffect(() => {
-    const onPopState = () => setActiveTab(readTabFromUrl());
+    const onPopState = () => {
+      transitionRef.current?.cancel();
+      pendingTabRef.current = null;
+      navigationEffectRef.current = null;
+      setSelectedProject(null);
+      setPhotoOpen(false);
+      setActiveTab(readTabFromUrl());
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Cambio de pestaña pasando por la transición Galería Chaos × Artículos del Milenio
   const navigateToTab = useCallback(
-    (nextTab) => {
-      if (!VALID_TABS.includes(nextTab) || nextTab === activeTab) return;
+    (nextTab, { focus = 'main' } = {}) => {
+      if (!VALID_TABS.includes(nextTab)) return;
+      if (nextTab === activeTab) {
+        transitionRef.current?.cancel();
+        pendingTabRef.current = null;
+        return;
+      }
+      if (pendingTabRef.current === nextTab) return;
+      pendingTabRef.current = nextTab;
 
       const label = getTabLabel(nextTab, t.nav);
       const runSwap = () => {
+        pendingTabRef.current = null;
+        navigationEffectRef.current = focus;
         setActiveTab(nextTab);
         syncUrlTab(nextTab);
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        if (mainRef.current) {
-          mainRef.current.focus({ preventScroll: true });
-        }
       };
 
       if (transitionRef.current) {
@@ -104,17 +113,18 @@ export default function App() {
   );
 
   const handleCopyEmail = useCallback(async () => {
+    window.clearTimeout(toastTimerRef.current);
     try {
       await navigator.clipboard.writeText(CONTACT.email);
       setToast(t.contact.copied);
-      window.setTimeout(() => setToast(''), 2200);
+      toastTimerRef.current = window.setTimeout(() => setToast(''), 2200);
       return true;
     } catch {
-      setToast(CONTACT.email);
-      window.setTimeout(() => setToast(''), 2600);
+      setToast(t.contact.copyFailed + ' ' + CONTACT.email);
+      toastTimerRef.current = window.setTimeout(() => setToast(''), 4000);
       return false;
     }
-  }, [t.contact.copied]);
+  }, [t.contact.copied, t.contact.copyFailed]);
 
   return (
     <div className="flex min-h-screen flex-col">

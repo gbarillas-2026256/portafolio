@@ -1,28 +1,18 @@
-import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export default function PhotoModal({ open, onClose }) {
   const { t } = useApp();
 
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onEsc = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onEsc);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onEsc);
-    };
-  }, [open, onClose]);
+  const dialogRef = useDialogFocus(open, onClose);
 
   if (!open) return null;
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
@@ -37,6 +27,7 @@ export default function PhotoModal({ open, onClose }) {
           <span className="font-mono text-xs font-semibold text-ink">{t.hero.modalTitle}</span>
           <button
             type="button"
+            data-dialog-initial
             onClick={onClose}
             className="rounded-lg border border-line bg-surface-2 p-1.5 text-ink hover:border-accent"
             aria-label={t.projects.modal.close}

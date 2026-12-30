@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { EVOLUTION_REPOS, PROJECTS } from '../data/portfolioData';
+import FilterGroup from './FilterGroup';
+import ProjectMetrics from './ProjectMetrics';
+import TechTags from './TechTags';
 
 export default function ProjectsSection({ onSelectProject }) {
   const { lang, t } = useApp();
@@ -37,31 +40,15 @@ export default function ProjectsSection({ onSelectProject }) {
         </div>
 
         {/* Filtros */}
-        <div
-          className="flex flex-wrap gap-2"
-          role="group"
-          aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}
-        >
-          {filterKeys.map((fk) => {
-            const active = filter === fk.id;
-            return (
-              <button
-                key={fk.id}
-                type="button"
-                onClick={() => setFilter(fk.id)}
-                aria-pressed={active}
-                className={`rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
-                  active
-                    ? 'border-accent bg-accent shadow-glow'
-                    : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink'
-                }`}
-                style={active ? { color: 'var(--badge-fg)' } : undefined}
-              >
-                {fk.label}
-              </button>
-            );
-          })}
-        </div>
+        <FilterGroup
+          label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}
+          items={filterKeys.map((item) => ({
+            ...item,
+            count: item.id === 'all' ? PROJECTS.length : PROJECTS.filter((project) => project.category === item.id).length,
+          }))}
+          value={filter}
+          onChange={setFilter}
+        />
       </div>
 
       {/* Grid de proyectos */}
@@ -79,7 +66,7 @@ export default function ProjectsSection({ onSelectProject }) {
               <button
                 type="button"
                 onClick={() => onSelectProject(proj)}
-                className="relative block aspect-[16/10] w-full overflow-hidden bg-surface-hero text-left focus-visible:outline-none lg:aspect-auto lg:min-h-[250px]"
+                className="relative block aspect-[16/10] w-full overflow-hidden bg-surface-hero text-left lg:aspect-auto lg:min-h-[250px]"
                 aria-label={`${t.projects.openCase}: ${proj.title[lang]}`}
               >
                 <img
@@ -120,38 +107,10 @@ export default function ProjectsSection({ onSelectProject }) {
                   </p>
 
                   {/* Métricas */}
-                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {proj.metrics.map((m) => (
-                      <div
-                        key={m.label.es}
-                        className="rounded-lg border border-line bg-surface-2 px-2.5 py-2 text-center"
-                      >
-                        <div className="font-display text-base font-bold text-accent">
-                          {m.value}
-                        </div>
-                        <div className="font-mono text-[10px] text-muted">
-                          {m.label[lang]}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <ProjectMetrics metrics={proj.metrics} lang={lang} compact />
 
                   {/* Stack */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {proj.stack.slice(0, 6).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-ink-2"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {proj.stack.length > 6 && (
-                      <span className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted">
-                        +{proj.stack.length - 6}
-                      </span>
-                    )}
-                  </div>
+                  <TechTags items={proj.stack} limit={6} />
                 </div>
 
                 {/* Acciones */}

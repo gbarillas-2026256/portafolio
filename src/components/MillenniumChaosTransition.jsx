@@ -473,25 +473,35 @@ const MillenniumChaosTransition = forwardRef(function MillenniumChaosTransition(
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
   useImperativeHandle(ref, () => ({
+    cancel() {
+      cancelAnimationFrame(rafRef.current);
+      runningRef.current = false;
+      if (canvasRef.current) canvasRef.current.style.visibility = 'hidden';
+    },
     play({ theme = 'hybrid', tabLabel = '', statusText = '// PORTAL OPEN', onMid }) {
       const canvas = canvasRef.current;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cancelAnimationFrame(rafRef.current);
+      runningRef.current = false;
+      if (canvas) canvas.style.visibility = 'hidden';
       if (!canvas || reduced) {
         onMid?.();
         return;
       }
-      if (runningRef.current) return;
 
-      runningRef.current = true;
       const mobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
       const h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
-      canvas.style.visibility = 'visible';
-
       const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        onMid?.();
+        return;
+      }
+      runningRef.current = true;
+      canvas.style.visibility = 'visible';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const pal = THEME_PALETTES[theme] || THEME_PALETTES.hybrid;

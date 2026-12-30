@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Award, ExternalLink, MessageCircle, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { CONTACT } from '../data/portfolioData';
+import { CERTIFICATIONS, CONTACT, PROJECTS } from '../data/portfolioData';
 
 export default function DragoAssistant({ onNavigateTab }) {
   const { lang, theme, setTheme, t } = useApp();
@@ -44,7 +44,7 @@ export default function DragoAssistant({ onNavigateTab }) {
               onClick={() => handleJump('proyectos')}
               className="w-full rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-left text-xs font-medium text-ink hover:border-line-strong"
             >
-              {t.drago.actions.projects}
+              {t.drago.actions.projects} ({PROJECTS.length})
             </button>
             <button
               type="button"
@@ -52,7 +52,7 @@ export default function DragoAssistant({ onNavigateTab }) {
               className="flex w-full items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-left text-xs font-medium text-ink hover:border-line-strong"
             >
               <Award className="h-3.5 w-3.5 text-accent-signal" aria-hidden="true" />
-              <span>{t.drago.actions.certs}</span>
+              <span>{t.drago.actions.certs} ({CERTIFICATIONS.length})</span>
             </button>
             <button
               type="button"
