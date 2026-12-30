@@ -35,6 +35,7 @@ test('proyectos y certificaciones tienen identificadores únicos y recursos loca
   }
   for (const cert of CERTIFICATIONS) assertPublicFile(cert.pdf);
   for (const pdf of Object.values(CONTACT.cvPdf)) assertPublicFile(pdf);
+  assertPublicFile('./images/brand/og-card-portafolio.jpg');
   for (const name of ['nerv-header', 'magi-footer']) {
     assertPublicFile('./images/brand/' + name + '-still.png');
     assertPublicFile('./images/brand/' + name + '.gif');

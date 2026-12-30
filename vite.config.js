@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     siteUrl.search = '';
     siteUrl.hash = '';
   }
-  const socialImage = siteUrl ? new URL('images/brand/perfil-gustavo.jpg', siteUrl).href : null;
+  const socialImage = siteUrl ? new URL('images/brand/og-card-portafolio.jpg', siteUrl).href : null;
   return {
     base: './',
     plugins: [react(), {
@@ -21,6 +21,10 @@ export default defineConfig(({ mode }) => {
           { tag: 'link', attrs: { rel: 'canonical', href: siteUrl.href }, injectTo: 'head' },
           { tag: 'meta', attrs: { property: 'og:url', content: siteUrl.href }, injectTo: 'head' },
           { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:image:type', content: 'image/jpeg' }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Credencial digital estilo NERV de Gustavo Barillas — Portafolio Web' }, injectTo: 'head' },
           { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
         ] : [];
       },
